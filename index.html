@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Log Checklist</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🎮 Game Dev Log</h1>
+        <p>Track tasks, bugs, and areas that need extra time while building your game.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add Checklist Item</h2>
+        <form id="checklist-form" class="stack">
+          <label>
+            Item
+            <input type="text" id="item-title" required placeholder="e.g., Implement enemy pathfinding" />
+          </label>
+          <label>
+            Notes
+            <textarea id="item-notes" rows="2" placeholder="Optional details..."></textarea>
+          </label>
+          <label>
+            Status
+            <select id="item-status">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <button type="submit">Add to Checklist</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Checklist</h2>
+        <div id="checklist" class="list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Bug Tracker</h2>
+        <form id="bug-form" class="inline-form">
+          <input type="text" id="bug-input" required placeholder="Describe a bug..." />
+          <button type="submit">Add Bug</button>
+        </form>
+        <ul id="bug-list" class="simple-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Needs More Work / Time</h2>
+        <form id="work-form" class="inline-form">
+          <input type="text" id="work-input" required placeholder="What needs more work?" />
+          <button type="submit">Add Item</button>
+        </form>
+        <ul id="work-list" class="simple-list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
