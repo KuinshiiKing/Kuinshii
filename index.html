@@ -3,60 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dev Log Checklist</title>
+    <title>Game Dev Log</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app">
-      <header>
-        <h1>🎮 Game Dev Log</h1>
-        <p>Track tasks, bugs, and areas that need extra time while building your game.</p>
+      <header class="hero card">
+        <h1>🎮 Game Dev Log HQ</h1>
+        <p>Your all-in-one tracker for tasks, bugs, sessions, ideas, blockers, and release notes.</p>
+        <div class="actions-row">
+          <button id="export-btn">Export Log (JSON)</button>
+          <label class="import-btn" for="import-input">Import Log (JSON)</label>
+          <input id="import-input" type="file" accept="application/json" />
+          <button id="clear-btn" class="danger">Clear All Data</button>
+        </div>
       </header>
 
       <section class="card">
-        <h2>Add Checklist Item</h2>
-        <form id="checklist-form" class="stack">
-          <label>
-            Item
-            <input type="text" id="item-title" required placeholder="e.g., Implement enemy pathfinding" />
-          </label>
-          <label>
-            Notes
-            <textarea id="item-notes" rows="2" placeholder="Optional details..."></textarea>
-          </label>
-          <label>
-            Status
-            <select id="item-status">
-              <option value="todo">To Do</option>
-              <option value="in-progress">In Progress</option>
-              <option value="done">Done</option>
-            </select>
-          </label>
-          <button type="submit">Add to Checklist</button>
+        <h2>Dashboard</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Add Work Item</h2>
+        <form id="task-form" class="grid-form">
+          <input id="task-title" required placeholder="Task title (ex: Build combat UI)" />
+          <input id="task-area" placeholder="Area (UI, Audio, AI, Story...)" />
+          <input id="task-tags" placeholder="Tags comma separated (polish, bossfight)" />
+          <select id="task-status">
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="blocked">Blocked</option>
+            <option value="done">Done</option>
+          </select>
+          <select id="task-priority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+            <option value="critical">Critical Priority</option>
+          </select>
+          <input id="task-estimate" type="number" min="0" step="0.5" placeholder="Est. hours" />
+          <input id="task-due" type="date" />
+          <textarea id="task-notes" rows="2" placeholder="Notes"></textarea>
+          <button type="submit">Add Work Item</button>
         </form>
       </section>
 
       <section class="card">
-        <h2>Checklist</h2>
-        <div id="checklist" class="list"></div>
+        <h2>Work Item Backlog</h2>
+        <div class="filters">
+          <input id="search-input" placeholder="Search title, area, tags..." />
+          <select id="filter-status"><option value="all">All Statuses</option><option value="todo">To Do</option><option value="in-progress">In Progress</option><option value="blocked">Blocked</option><option value="done">Done</option></select>
+          <select id="sort-items"><option value="newest">Sort: Newest</option><option value="oldest">Sort: Oldest</option><option value="priority">Sort: Priority</option><option value="due">Sort: Due Date</option></select>
+        </div>
+        <div id="task-list" class="list"></div>
       </section>
 
-      <section class="card">
-        <h2>Bug Tracker</h2>
-        <form id="bug-form" class="inline-form">
-          <input type="text" id="bug-input" required placeholder="Describe a bug..." />
-          <button type="submit">Add Bug</button>
-        </form>
-        <ul id="bug-list" class="simple-list"></ul>
+      <section class="card two-col">
+        <div>
+          <h2>Bug Tracker</h2>
+          <form id="bug-form" class="inline-form">
+            <input id="bug-title" required placeholder="Bug title" />
+            <select id="bug-severity"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+            <button type="submit">Add Bug</button>
+          </form>
+          <ul id="bug-list" class="simple-list"></ul>
+        </div>
+
+        <div>
+          <h2>Blockers / Needs More Time</h2>
+          <form id="blocker-form" class="inline-form">
+            <input id="blocker-input" required placeholder="What is blocked or needs time?" />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="blocker-list" class="simple-list"></ul>
+        </div>
       </section>
 
-      <section class="card">
-        <h2>Needs More Work / Time</h2>
-        <form id="work-form" class="inline-form">
-          <input type="text" id="work-input" required placeholder="What needs more work?" />
-          <button type="submit">Add Item</button>
-        </form>
-        <ul id="work-list" class="simple-list"></ul>
+      <section class="card two-col">
+        <div>
+          <h2>Dev Session Log</h2>
+          <form id="session-form" class="stack">
+            <input id="session-focus" required placeholder="Session focus" />
+            <input id="session-hours" type="number" min="0" step="0.25" placeholder="Hours worked" />
+            <textarea id="session-output" rows="2" placeholder="What did you ship this session?"></textarea>
+            <button type="submit">Log Session</button>
+          </form>
+          <ul id="session-list" class="simple-list"></ul>
+        </div>
+
+        <div>
+          <h2>Patch / Changelog Notes</h2>
+          <form id="changelog-form" class="stack">
+            <input id="changelog-version" placeholder="Version (ex: v0.3.0)" />
+            <textarea id="changelog-entry" required rows="3" placeholder="What changed?"></textarea>
+            <button type="submit">Add Changelog Entry</button>
+          </form>
+          <ul id="changelog-list" class="simple-list"></ul>
+        </div>
       </section>
     </main>
 
